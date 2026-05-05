@@ -243,6 +243,112 @@
   .mansion-controls .label{font:500 12px "Onest",sans-serif;color:var(--ink-mute);
     text-transform:uppercase;letter-spacing:.22em}
 
+  /* ─── PRIMARY TOUR CTA ─── */
+  .mansion-cta-wrap{
+    display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;
+    max-width:1100px;margin:0 auto 22px;
+  }
+  .btn-cta.mansion-cta-primary{
+    padding:18px 30px;
+    background:linear-gradient(135deg, #f4d97a 0%, var(--gold) 50%, #c89c1f 100%);
+    color:#0c0a04;
+    border-radius:18px;
+    box-shadow:0 14px 40px rgba(232,197,71,.32), 0 0 0 1px rgba(232,197,71,.5) inset;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+    text-align:left;align-items:center;gap:14px;
+    position:relative;
+    animation:ctaPulse 3.4s ease-in-out infinite;
+  }
+  .btn-cta.mansion-cta-primary:hover{
+    transform:translateY(-3px) scale(1.015);
+    box-shadow:0 22px 50px rgba(232,197,71,.45), 0 0 0 1px rgba(232,197,71,.7) inset;
+    animation:none;
+  }
+  .btn-cta.mansion-cta-primary .cta-icon{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:50%;
+    background:#0c0a04;color:var(--gold-soft,#f4d97a);
+    font-size:14px;flex-shrink:0;
+    box-shadow:0 0 16px rgba(232,197,71,.5);
+  }
+  .btn-cta.mansion-cta-primary .cta-text{display:flex;flex-direction:column;line-height:1.25}
+  .btn-cta.mansion-cta-primary .cta-main{font:700 17px "Onest",sans-serif;letter-spacing:.01em}
+  .btn-cta.mansion-cta-primary .cta-sub{font:500 12px "Onest",sans-serif;color:rgba(12,10,4,.7);letter-spacing:.02em;margin-top:2px}
+  @keyframes ctaPulse{
+    0%, 100%{box-shadow:0 14px 40px rgba(232,197,71,.32), 0 0 0 1px rgba(232,197,71,.5) inset, 0 0 0 0 rgba(232,197,71,.45)}
+    50%{box-shadow:0 14px 40px rgba(232,197,71,.32), 0 0 0 1px rgba(232,197,71,.5) inset, 0 0 0 14px rgba(232,197,71,0)}
+  }
+  @media (max-width:560px){
+    .btn-cta.mansion-cta-primary{padding:16px 22px}
+    .btn-cta.mansion-cta-primary .cta-main{font-size:15px}
+    .btn-cta.mansion-cta-primary .cta-sub{font-size:11px}
+  }
+
+  /* ─── LAYOUT LEGEND inside mansion stage ─── */
+  .mansion-legend{
+    position:relative;z-index:5;
+    max-width:1100px;margin:0 auto 22px;
+    background:linear-gradient(180deg, rgba(232,197,71,.08), rgba(232,197,71,.03));
+    border:1px solid rgba(232,197,71,.28);
+    border-left:3px solid var(--gold);
+    border-radius:14px;
+    padding:14px 20px;
+  }
+  .mansion-legend .legend-eyebrow{
+    font:600 10px "Onest",sans-serif;color:var(--gold-soft,#f4d97a);
+    text-transform:uppercase;letter-spacing:.22em;
+    display:block;margin-bottom:6px;
+  }
+  .mansion-legend p{
+    font:400 13.5px "Onest",sans-serif;color:var(--ink-soft);line-height:1.55;margin:0;
+  }
+  .mansion-legend p strong{color:var(--ink);font-weight:600}
+  .mansion-legend p em{color:var(--gold-soft,#f4d97a);font-style:italic;font-weight:500}
+
+  /* ─── FLOOR LABELS along the left edge of the mansion grid ─── */
+  .mansion-grid-wrap{
+    position:relative;z-index:2;
+    max-width:1100px;margin:0 auto;
+    display:grid;
+    grid-template-columns:78px 1fr;
+    gap:10px;
+    align-items:stretch;
+  }
+  .mansion-floors{
+    display:grid;
+    grid-template-rows:130px 170px 170px 150px;
+    gap:8px;
+    pointer-events:none;
+  }
+  .floor-label{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:6px;padding:6px 4px;
+    border-right:1px dashed rgba(232,197,71,.22);
+  }
+  .floor-label .num{
+    font:700 16px "DM Serif Display",serif;color:var(--gold-soft,#f4d97a);
+    line-height:1;letter-spacing:.02em;
+  }
+  .floor-label .lab{
+    font:600 9.5px "Onest",sans-serif;color:var(--ink);
+    text-transform:uppercase;letter-spacing:.16em;line-height:1.4;
+  }
+  .floor-label .lab small{
+    display:block;font:500 9px "Onest",sans-serif;color:var(--ink-mute);
+    text-transform:none;letter-spacing:.04em;font-weight:500;margin-top:2px;
+  }
+  .floor-label.floor-peak .num,
+  .floor-label.floor-base .num{color:var(--gold)}
+  .floor-label.floor-upper,
+  .floor-label.floor-lower{opacity:.85}
+  /* The grid wrapper has its own column for the labels — the inner grid keeps full width */
+  .mansion-grid-wrap .mansion-grid{margin:0;max-width:none}
+
+  @media (max-width:880px){
+    .mansion-grid-wrap{grid-template-columns:1fr;gap:0}
+    .mansion-floors{display:none}
+  }
+
   .mansion-grid{
     position:relative;z-index:2;max-width:1100px;margin:0 auto;
     display:grid;
@@ -1010,19 +1116,44 @@
     <p>The chart is a house with twelve rooms. Some you live in daily, some you only visit at midnight, some open onto the sky. Click any room to step inside — or take the guided tour.</p>
   </div>
 
+  <!-- Primary CTA — guided tour. Sits ABOVE the mansion so first-time
+       visitors notice it before they start clicking rooms randomly. -->
+  <div class="mansion-cta-wrap">
+    <button class="btn-cta mansion-cta-primary" id="mansion-tour-btn">
+      <span class="cta-icon" aria-hidden="true">▶</span>
+      <span class="cta-text">
+        <span class="cta-main">Start the guided tour</span>
+        <span class="cta-sub">12 rooms · ~60 seconds · or click any room yourself</span>
+      </span>
+    </button>
+    <button class="btn-ghost mansion-cta-stop" id="mansion-collapse-btn" style="display:none">⨯ Stop tour</button>
+  </div>
+
   <div class="mansion-stage">
     <div class="mansion-moon" aria-hidden="true"></div>
 
-    <div class="mansion-controls">
-      <span class="label">Cross-section · MC · horizon · IC · 12 rooms</span>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn-ghost" id="mansion-tour-btn">▶ Start guided tour</button>
-        <button class="btn-ghost" id="mansion-collapse-btn" style="display:none">⨯ Stop tour</button>
-      </div>
+    <!-- Layout legend — explains why 10 is at top and 11, 12 sit beside it -->
+    <div class="mansion-legend">
+      <span class="legend-eyebrow">Why this layout</span>
+      <p>This mirrors a real <strong>natal chart wheel</strong>. House&nbsp;1 starts at the <strong>eastern horizon</strong> (bottom-left) and the numbers run <em>counterclockwise</em> around the wheel. So <strong>10 is the peak (Midheaven)</strong>, and <strong>11&nbsp;and&nbsp;12 sit just past the peak</strong> on their way back down to the horizon — they're <em>numerically</em> after 10, but <em>spatially</em> on the same upper floor.</p>
     </div>
 
-    <div class="mansion-grid" id="mansion-grid">
-      <!-- rooms injected by JS -->
+    <div class="mansion-controls">
+      <span class="label">Cross-section · MC · horizon · IC · 12 rooms</span>
+    </div>
+
+    <div class="mansion-grid-wrap">
+      <!-- floor labels along the left edge — align with the four grid rows -->
+      <div class="mansion-floors" aria-hidden="true">
+        <div class="floor-label floor-peak"><span class="num">10</span><span class="lab">Peak<br><small>MC · public</small></span></div>
+        <div class="floor-label floor-upper"><span class="num">7–12</span><span class="lab">Above horizon<br><small>visible life</small></span></div>
+        <div class="floor-label floor-lower"><span class="num">1–6</span><span class="lab">Below horizon<br><small>inner life</small></span></div>
+        <div class="floor-label floor-base"><span class="num">4</span><span class="lab">Foundation<br><small>IC · private</small></span></div>
+      </div>
+
+      <div class="mansion-grid" id="mansion-grid">
+        <!-- rooms injected by JS -->
+      </div>
     </div>
     <div class="mansion-floor" aria-hidden="true"></div>
   </div>
