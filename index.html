@@ -482,17 +482,73 @@
     display:flex;align-items:center;
     pointer-events:none;
   }
+  /* Mobile-only floor section markers — hidden on desktop */
+  .mobile-floor-head, .mobile-horizon{display:none}
+
   @media (max-width:880px){
+    /* Reset wrapper — labels moved inline as section headers */
     .mansion-grid{
       grid-template-rows:auto;
       grid-template-columns:1fr 1fr;
-      gap:8px;
+      gap:10px;
     }
-    .room{min-height:120px}
-    .room--10,.room--9,.room--7,.room--11,
-    .room--1,.room--2,.room--3,.room--5,.room--6,
-    .room--4,.room--8,.room--12{ grid-column:auto;grid-row:auto }
+    .room{min-height:130px}
     .mansion-grid::before, .mansion-grid::after{ display:none }
+
+    /* Show mobile floor markers */
+    .mobile-floor-head{
+      display:flex;flex-direction:column;gap:3px;
+      grid-column:1 / 3;
+      padding:14px 4px 6px;
+      border-bottom:1px solid rgba(232,197,71,.18);
+    }
+    .mobile-floor-head .mfh-eyebrow{
+      font:700 11px "Onest",sans-serif;color:var(--gold-soft,#f4d97a);
+      text-transform:uppercase;letter-spacing:.22em;
+    }
+    .mobile-floor-head .mfh-sub{
+      font:500 11.5px "Onest",sans-serif;color:var(--ink-mute);
+      letter-spacing:.02em;
+    }
+    .mobile-floor-head.mfh-peak .mfh-eyebrow,
+    .mobile-floor-head.mfh-base .mfh-eyebrow{color:var(--gold)}
+
+    .mobile-horizon{
+      display:flex;align-items:center;justify-content:center;
+      grid-column:1 / 3;
+      font:600 9px "Onest",sans-serif;color:rgba(232,197,71,.65);
+      text-transform:uppercase;letter-spacing:.32em;
+      padding:8px 0;
+      background:linear-gradient(90deg, transparent, rgba(232,197,71,.16), transparent);
+      border-top:1px solid rgba(232,197,71,.4);
+      border-bottom:1px solid rgba(232,197,71,.4);
+      box-shadow:0 0 14px rgba(232,197,71,.18);
+      margin:6px 0;
+    }
+
+    /* Chart-wheel-correct order on mobile, in a 2-col grid.
+       Reading top→bottom: peak → upper (12,11,9,8,7) → horizon → lower (1,2,3,5,6) → foundation. */
+    .mfh-peak  { grid-row:1 }
+    .room--10  { grid-row:2; grid-column:1 / 3 }   /* peak — full width */
+    .mfh-upper { grid-row:3 }
+    .room--12  { grid-row:4; grid-column:1 }
+    .room--11  { grid-row:4; grid-column:2 }
+    .room--9   { grid-row:5; grid-column:1 }
+    .room--8   { grid-row:5; grid-column:2 }
+    .room--7   { grid-row:6; grid-column:1 / 3 }   /* end of upper — full width */
+    .mobile-horizon { grid-row:7 }
+    .mfh-lower { grid-row:8 }
+    .room--1   { grid-row:9;  grid-column:1 }
+    .room--2   { grid-row:9;  grid-column:2 }
+    .room--3   { grid-row:10; grid-column:1 }
+    .room--5   { grid-row:10; grid-column:2 }
+    .room--6   { grid-row:11; grid-column:1 / 3 }  /* end of lower — full width */
+    .mfh-base  { grid-row:12 }
+    .room--4   { grid-row:13; grid-column:1 / 3 }  /* foundation — full width */
+
+    .room--10, .room--4, .room--7, .room--6{
+      min-height:100px;  /* full-width rows can be shorter, art still reads */
+    }
   }
 
   /* ─────────── THEORY ─────────── */
@@ -622,6 +678,41 @@
   .prow.earth .pelem{color:var(--earth)}
   .prow.air .pelem{color:var(--air)}
   .prow.water .pelem{color:var(--water)}
+
+  /* Mobile pairings table — stack into 2 lines so the element column doesn't get cropped.
+     Row 1: number + name.  Row 2: sign · planet · element (separated by middots) */
+  @media (max-width:560px){
+    .prow{
+      display:flex; flex-wrap:wrap;
+      column-gap:10px; row-gap:4px;
+      padding:12px 14px;
+      align-items:baseline;
+    }
+    .prow .pn{
+      flex:0 0 28px; font-size:15px; text-align:left; align-self:flex-start; padding-top:1px;
+    }
+    .prow .pname{
+      flex:1 1 auto; font-size:13.5px; font-weight:600; color:var(--ink);
+    }
+    .prow .psign,
+    .prow .pplanet,
+    .prow .pelem{
+      flex:0 0 auto; font-size:12px; text-align:left;
+      padding-left:38px;  /* indent the second line under the name (past the 28px num + gap) */
+    }
+    .prow .psign{padding-left:38px}
+    .prow .pplanet,
+    .prow .pelem{padding-left:0}
+    .prow .pplanet::before,
+    .prow .pelem::before{
+      content:"·"; color:var(--ink-mute); margin-right:8px;
+    }
+    .prow .pelem{
+      font-size:10.5px; letter-spacing:.18em; text-transform:uppercase;
+    }
+    /* Force psign onto a new line below the name */
+    .prow .psign{flex-basis:100%}
+  }
 
   .theory-bridge{
     text-align:center;padding:28px 16px 16px;color:var(--ink-soft);
@@ -1882,7 +1973,26 @@
   // ─────────── HOUSE MANSION ───────────
   const mansionGrid = document.getElementById("mansion-grid");
   function renderMansion(){
-    let html = "";
+    // Mobile-only section markers + horizon line. Hidden on desktop via CSS.
+    // They keep the chart-wheel teaching intact when the grid collapses to 2 cols.
+    let html = `
+      <div class="mobile-floor-head mfh-peak" aria-hidden="true">
+        <span class="mfh-eyebrow">Peak · MC</span>
+        <span class="mfh-sub">House 10 — your public peak</span>
+      </div>
+      <div class="mobile-floor-head mfh-upper" aria-hidden="true">
+        <span class="mfh-eyebrow">Above the horizon · 7–12</span>
+        <span class="mfh-sub">visible life · counterclockwise from peak</span>
+      </div>
+      <div class="mobile-horizon" aria-hidden="true">horizon · ASC ↔ DSC</div>
+      <div class="mobile-floor-head mfh-lower" aria-hidden="true">
+        <span class="mfh-eyebrow">Below the horizon · 1–6</span>
+        <span class="mfh-sub">inner life · counterclockwise from ASC</span>
+      </div>
+      <div class="mobile-floor-head mfh-base" aria-hidden="true">
+        <span class="mfh-eyebrow">Foundation · IC</span>
+        <span class="mfh-sub">House 4 — your private root</span>
+      </div>`;
     HOUSES.forEach(h => {
       html += `
         <button class="room room--${h.n} ${h.elem}" data-house="${h.n}" type="button" aria-label="House ${h.n}: ${h.name}">
